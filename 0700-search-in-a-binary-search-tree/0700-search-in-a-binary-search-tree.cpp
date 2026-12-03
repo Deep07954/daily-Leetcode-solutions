@@ -11,18 +11,23 @@
  */
 class Solution {
 public:
-TreeNode* ans=NULL;
-void solve(TreeNode* root,int &val){
-    if(root==NULL)
-    return;
-    solve(root->left,val);
-    if(root->val==val){
-        ans=root;
-    }
-    solve(root->right,val);
-}
+// TreeNode* ans=NULL;
+// // void solve(TreeNode* root,int &val){
+// //     if(root==NULL)
+// //     return;
+// //     solve(root->left,val);
+// //     if(root->val==val){
+// //         ans=root;
+// //     }
+// //     solve(root->right,val);
+// // }
     TreeNode* searchBST(TreeNode* root, int val) {
-      solve(root,val);
-      return ans;
+        while( root!=nullptr && root->val!=val){
+           root= val<root->val?root->left:root->right;
+
+        }
+    //   solve(root,val);
+    //   return ans;
+    return root;
     }
 };
